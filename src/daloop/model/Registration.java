@@ -2,7 +2,6 @@ package daloop.model;
 
 import java.time.LocalDate;
 
-/** Abstract registration. Child classes decide the type label and the fee. */
 public abstract class Registration {
     public static final String STANDARD = "Standard";
     public static final String VIP = "VIP";
@@ -24,12 +23,10 @@ public abstract class Registration {
         this.qrCode = qrCode;
     }
 
-    /** Used after loading saved data so new IDs continue from the last one. */
     public static void setSequence(int value) {
         sequence = value;
     }
 
-    /** Shared counter used to build the registration ID and the QR code. */
     public static int nextSequence() {
         sequence++;
         return sequence;
