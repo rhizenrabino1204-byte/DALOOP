@@ -21,7 +21,7 @@ import java.util.Map;
 
 public class RegistrationService implements Manageable<Registration> {
     private final List<Registration> registrations = new ArrayList<>();
-    private final Map<String, Registration> qrIndex = new HashMap<>();   // QR code -> registration
+    private final Map<String, Registration> qrIndex = new HashMap<>();  
     private final EventService eventService;
     private final FileHandler fileHandler;
 
@@ -30,12 +30,11 @@ public class RegistrationService implements Manageable<Registration> {
         this.fileHandler = fileHandler;
     }
 
-    /** Loads saved registrations (events must be loaded first) and continues the ID numbering. */
     public void load() throws DaloopException {
         int highestSequence = 0;
         int highestParticipant = 0;
         for (Registration r : fileHandler.loadRegistrations()) {
-            store(r);   // also rebuilds each event's registered count
+            store(r);   
             highestSequence = Math.max(highestSequence, Integer.parseInt(r.getRegistrationId().substring(4)));
             highestParticipant = Math.max(highestParticipant, Integer.parseInt(r.getParticipant().getId().substring(1)));
         }
@@ -43,12 +42,10 @@ public class RegistrationService implements Manageable<Registration> {
         Participant.setCounter(highestParticipant);
     }
 
-    /** Overloaded: registers a Standard participant. */
     public Registration register(Participant participant, String eventId) throws DaloopException {
         return register(participant, eventId, Registration.STANDARD);
     }
 
-    /** Overloaded: registers with a chosen type (Standard or VIP). */
     public Registration register(Participant participant, String eventId, String type) throws DaloopException {
         validateNewRegistration(participant, eventId);
         int sequence = Registration.nextSequence();
@@ -85,7 +82,6 @@ public class RegistrationService implements Manageable<Registration> {
         fileHandler.saveRegistrations(registrations);
     }
 
-    /** Overloaded: updates only the participant details of a registration. */
     public void update(String registrationId, Participant newDetails) throws DaloopException {
         Registration registration = findById(registrationId);
         for (Registration other : registrations) {
@@ -117,7 +113,6 @@ public class RegistrationService implements Manageable<Registration> {
         throw new RecordNotFoundException("No registration found with ID: " + registrationId);
     }
 
-    /** Fast lookup using the HashMap index. */
     public Registration findByQrCode(String qrCode) throws RecordNotFoundException {
         Registration registration = qrIndex.get(qrCode.trim().toUpperCase());
         if (registration == null) {
@@ -136,7 +131,6 @@ public class RegistrationService implements Manageable<Registration> {
         return result;
     }
 
-    /** Searches name, email, registration ID, QR code, and event ID (case-insensitive). */
     public List<Registration> search(String keyword) {
         String key = keyword.trim().toLowerCase();
         List<Registration> result = new ArrayList<>();
@@ -152,7 +146,6 @@ public class RegistrationService implements Manageable<Registration> {
         return result;
     }
 
-    /** Returns a sorted copy. field: name, date, type, or id. */
     public List<Registration> sort(String field) throws InvalidInputException {
         Comparator<Registration> comparator;
         switch (field) {
