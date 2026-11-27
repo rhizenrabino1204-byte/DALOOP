@@ -14,7 +14,6 @@ import daloop.service.ReportService;
 import java.time.format.DateTimeFormatter;
 import java.util.List;
 
-/** Console user interface: shows menus and calls the services. */
 public class ConsoleMenu {
     private static final DateTimeFormatter TIME_FORMAT = DateTimeFormatter.ofPattern("yyyy-MM-dd HH:mm:ss");
 
@@ -36,7 +35,6 @@ public class ConsoleMenu {
         this.in = in;
     }
 
-    // ===================== MAIN MENU =====================
     public void start() {
         boolean running = true;
         while (running) {
@@ -52,7 +50,6 @@ public class ConsoleMenu {
         }
     }
 
-    // ===================== PARTICIPANT =====================
     private void participantRegistration() {
         System.out.println("\n--- PARTICIPANT REGISTRATION ---");
         List<Event> open = eventService.getAvailableEvents();
@@ -63,7 +60,7 @@ public class ConsoleMenu {
         printEvents(open);
         try {
             String eventId = in.readString("Enter Event ID: ");
-            Event event = eventService.findById(eventId);          // fail early if the event does not exist
+            Event event = eventService.findById(eventId);       
             String name = in.readName("Full name: ");
             String email = in.readEmail("Email: ");
             String contact = in.readContact("Contact number (09XXXXXXXXX): ");
@@ -88,7 +85,6 @@ public class ConsoleMenu {
         }
     }
 
-    // ===================== ADMIN =====================
     private void adminLogin() {
         System.out.println("\n--- ADMINISTRATOR LOGIN ---");
         for (int attempt = 1; attempt <= 3; attempt++) {
@@ -125,7 +121,6 @@ public class ConsoleMenu {
         }
     }
 
-    // ----- Event Management -----
     private void eventMenu() {
         boolean back = false;
         while (!back) {
@@ -180,7 +175,6 @@ public class ConsoleMenu {
         }
     }
 
-    // ----- Registration Management -----
     private void registrationMenu() {
         boolean back = false;
         while (!back) {
@@ -226,7 +220,6 @@ public class ConsoleMenu {
         }
     }
 
-    // ----- Search and Sort -----
     private void searchAndSortMenu() {
         boolean back = false;
         while (!back) {
@@ -248,7 +241,6 @@ public class ConsoleMenu {
         }
     }
 
-    // ----- Attendance -----
     private void checkIn() {
         System.out.println("\n--- QR CHECK-IN ---");
         String qrCode = in.readString("Scan/enter QR code: ");
@@ -263,7 +255,6 @@ public class ConsoleMenu {
         }
     }
 
-    // ----- Reports -----
     private void reportMenu() {
         System.out.println("\n--- REPORTS ---");
         System.out.println("[1] Registration summary  [2] Attendance report  [0] Back");
@@ -274,7 +265,6 @@ public class ConsoleMenu {
         }
     }
 
-    // ===================== DISPLAY HELPERS =====================
     private void printEvents(List<Event> events) {
         if (events.isEmpty()) {
             System.out.println("No events found.");
