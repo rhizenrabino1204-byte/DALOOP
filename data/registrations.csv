@@ -1,0 +1,2 @@
+registrationId,participantId,name,email,contactNumber,organization,eventId,type,registrationDate,qrCode
+REG-0001,P001,Jeon Wonwoo,wonwoo@gmail.com,09876534561,SSC,EVT01,Standard,2026-11-26,DAL-EVT01-0001
