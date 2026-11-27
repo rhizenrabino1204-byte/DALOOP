@@ -1,6 +1,5 @@
 package daloop.model;
 
-/** The only user allowed to manage events, records, attendance, and reports. */
 public class Administrator extends Person {
     private String username;
     private String password;
