@@ -11,7 +11,7 @@ import java.util.HashMap;
 import java.util.Map;
 
 public class AttendanceService {
-    private final Map<String, AttendanceRecord> records = new HashMap<>();   // registration ID -> record
+    private final Map<String, AttendanceRecord> records = new HashMap<>();   
     private final RegistrationService registrationService;
     private final FileHandler fileHandler;
 
@@ -26,7 +26,6 @@ public class AttendanceService {
         }
     }
 
-    /** Validates the scanned QR code, records the check-in time, and saves it. */
     public AttendanceRecord checkIn(String qrCode)
             throws RecordNotFoundException, AlreadyCheckedInException, DataStorageException {
         Registration registration = registrationService.findByQrCode(qrCode);
