@@ -3,7 +3,6 @@ package daloop.service;
 import daloop.model.Event;
 import daloop.model.Registration;
 
-/** Builds the text of the registration and attendance reports. */
 public class ReportService {
     private final EventService eventService;
     private final RegistrationService registrationService;
