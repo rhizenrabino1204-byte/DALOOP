@@ -18,7 +18,6 @@ public class EventService implements Manageable<Event> {
         this.fileHandler = fileHandler;
     }
 
-    /** Loads saved events at program start and continues the ID numbering. */
     public void load() throws DataStorageException {
         events.addAll(fileHandler.loadEvents());
         int highest = 0;
@@ -44,7 +43,6 @@ public class EventService implements Manageable<Event> {
         return new ArrayList<>(events);
     }
 
-    /** Replaces the event that has the same ID. The new capacity cannot be below current registrations. */
     @Override
     public void update(Event updated) throws DaloopException {
         if (updated.getCapacity() < updated.getRegisteredCount()) {
@@ -71,7 +69,6 @@ public class EventService implements Manageable<Event> {
         throw new RecordNotFoundException("No event found with ID: " + eventId);
     }
 
-    /** Events that are not full and not yet past. */
     public List<Event> getAvailableEvents() {
         List<Event> result = new ArrayList<>();
         for (Event e : events) {
