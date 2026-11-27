@@ -1,6 +1,5 @@
 package daloop.model;
 
-/** Abstract parent of every user of the system. */
 public abstract class Person {
     private String id;
     private String name;
@@ -19,7 +18,6 @@ public abstract class Person {
     public void setName(String name) { this.name = name; }
     public void setEmail(String email) { this.email = email; }
 
-    /** Each child class states its own role (polymorphism). */
     public abstract String getRole();
 
     @Override
