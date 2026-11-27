@@ -1,2 +1,2 @@
 # DALOOP
-AN e
+An event registration management system
