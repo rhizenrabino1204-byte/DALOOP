@@ -6,7 +6,6 @@ import java.time.LocalDate;
 import java.time.format.DateTimeParseException;
 import java.util.Scanner;
 
-/** Reads keyboard input and keeps asking until the value is valid. */
 public class InputReader {
     private final Scanner scanner = new Scanner(System.in);
 
@@ -68,7 +67,6 @@ public class InputReader {
         }
     }
 
-    /** Reads a date in yyyy-MM-dd format that is today or later. */
     public LocalDate readFutureDate(String prompt) {
         while (true) {
             try {
