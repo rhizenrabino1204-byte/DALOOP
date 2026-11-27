@@ -3,7 +3,6 @@ package daloop.service;
 import daloop.exception.DaloopException;
 import java.util.List;
 
-/** Common operations of every service that manages records. */
 public interface Manageable<T> {
     void add(T item) throws DaloopException;
 
