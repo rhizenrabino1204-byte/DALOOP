@@ -1,6 +1,5 @@
 package daloop.model;
 
-/** A person who registers for an event. */
 public class Participant extends Person {
     private static int counter = 0;
 
@@ -13,12 +12,10 @@ public class Participant extends Person {
         this.organization = organization;
     }
 
-    /** Convenience constructor that generates the ID automatically. */
     public Participant(String name, String email, String contactNumber, String organization) {
         this(nextId(), name, email, contactNumber, organization);
     }
 
-    /** Used after loading saved data so new IDs continue from the last one. */
     public static void setCounter(int value) {
         counter = value;
     }
