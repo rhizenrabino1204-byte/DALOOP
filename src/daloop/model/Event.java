@@ -21,12 +21,10 @@ public class Event {
         this.registeredCount = registeredCount;
     }
 
-    /** Creates a brand-new event with an auto-generated ID and no registrations. */
     public Event(String name, LocalDate date, String venue, int capacity) {
         this(nextId(), name, date, venue, capacity, 0);
     }
 
-    /** Used after loading saved data so new IDs continue from the last one. */
     public static void setCounter(int value) {
         counter = value;
     }
